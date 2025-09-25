@@ -1,0 +1,98 @@
+.admin-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.admin-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.admin-form input {
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.admin-form input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.admin-form button {
+  grid-column: span 2;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-form button:hover {
+  background: #0056b3;
+}
+
+.admin-message {
+  margin: 10px 0;
+  font-weight: bold;
+  color: green;
+}
+
+.trips-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.trip-card {
+  background: #f8f8f8;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  text-align: left;
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.trip-card:hover {
+  transform: scale(1.02);
+}
+
+.trip-card h3 {
+  margin-bottom: 10px;
+  color: #007bff;
+}
+
+.trip-card p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.trip-card button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #dc3545;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.trip-card button:hover {
+  background: #b02a37;
+}
