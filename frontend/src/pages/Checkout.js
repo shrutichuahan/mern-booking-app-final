@@ -18,7 +18,7 @@ function Checkout() {
         token
       );
       alert("✅ Booking Successful!");
-      // Redirect to Ticket Page with booking details
+      
       navigate("/ticket", { state: { booking: res.data.booking } });
     } catch (err) {
       alert("❌ Booking failed!");

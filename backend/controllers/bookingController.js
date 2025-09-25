@@ -1,7 +1,7 @@
 const Booking = require("../models/Booking");
 const Trip = require("../models/Trip");
 
-// Create Booking
+
 exports.createBooking = async (req, res) => {
   try {
     const { tripId, seats } = req.body;
@@ -9,7 +9,6 @@ exports.createBooking = async (req, res) => {
     const trip = await Trip.findById(tripId);
     if (!trip) return res.status(404).json({ message: "Trip not found" });
 
-    // check if already reserved
     const alreadyBooked = seats.some((seat) =>
       trip.reservedSeats.includes(seat)
     );
@@ -37,7 +36,7 @@ exports.createBooking = async (req, res) => {
   }
 };
 
-// Get My Bookings
+
 exports.getMyBookings = async (req, res) => {
   try {
     const bookings = await Booking.find({ user: req.user.id }).populate("trip");
@@ -48,7 +47,7 @@ exports.getMyBookings = async (req, res) => {
   }
 };
 
-// Cancel Booking
+
 exports.cancelBooking = async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id).populate("trip");
@@ -57,7 +56,7 @@ exports.cancelBooking = async (req, res) => {
       return res.status(404).json({ message: "Booking not found" });
     }
 
-    // ensure booking belongs to user or admin
+    
     if (
       booking.user.toString() !== req.user.id &&
       req.user.role !== "admin"
@@ -65,7 +64,7 @@ exports.cancelBooking = async (req, res) => {
       return res.status(403).json({ message: "Not authorized" });
     }
 
-    // free seats back
+   
     booking.trip.reservedSeats = booking.trip.reservedSeats.filter(
       (seat) => !booking.seats.includes(seat)
     );

@@ -6,9 +6,9 @@ function Navbar() {
   const token = localStorage.getItem("token");
 
   const handleLogout = () => {
-    localStorage.removeItem("token"); // ✅ remove token
+    localStorage.removeItem("token"); 
     alert("You have been logged out!");
-    navigate("/login"); // ✅ redirect to login page
+    navigate("/login"); 
   };
 
   return (

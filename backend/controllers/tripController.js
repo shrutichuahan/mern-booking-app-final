@@ -1,6 +1,6 @@
 const Trip = require("../models/Trip");
 
-// ✅ Create Trip
+
 exports.createTrip = async (req, res) => {
   try {
     const { from, to, date, price, totalSeats } = req.body;
@@ -21,7 +21,7 @@ exports.createTrip = async (req, res) => {
   }
 };
 
-// ✅ Get all Trips
+
 exports.getTrips = async (req, res) => {
   try {
     const trips = await Trip.find();
@@ -32,7 +32,7 @@ exports.getTrips = async (req, res) => {
   }
 };
 
-// ✅ Delete Trip
+
 exports.deleteTrip = async (req, res) => {
   try {
     const trip = await Trip.findByIdAndDelete(req.params.id);

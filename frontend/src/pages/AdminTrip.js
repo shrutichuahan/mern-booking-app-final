@@ -11,7 +11,6 @@ function AdminTrip() {
   const [trips, setTrips] = useState([]);
   const [message, setMessage] = useState("");
 
-  // ✅ Fetch all trips
   useEffect(() => {
     const getTrips = async () => {
       try {
@@ -24,7 +23,7 @@ function AdminTrip() {
     getTrips();
   }, []);
 
-  // ✅ Create trip
+ 
   const handleCreate = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -47,7 +46,7 @@ function AdminTrip() {
     }
   };
 
-  // ✅ Delete trip
+ 
   const handleDelete = async (id) => {
     try {
       const token = localStorage.getItem("token");
